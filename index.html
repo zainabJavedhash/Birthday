@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ali ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ff9ac8,#ffe3ef);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+height:100vh;
+
+overflow:hidden;
+
+}
+
+.container{
+
+background:white;
+
+padding:30px;
+
+border-radius:25px;
+
+width:90%;
+
+max-width:380px;
+
+text-align:center;
+
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+
+position:relative;
+
+z-index:2;
+
+}
+
+h1{
+
+color:#ff2d7a;
+
+margin-bottom:15px;
+
+font-size:34px;
+
+}
+
+p{
+
+font-size:18px;
+
+color:#444;
+
+margin-bottom:25px;
+
+}
+
+button{
+
+padding:12px 25px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:30px;
+
+cursor:pointer;
+
+margin:8px;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+#yes{
+
+background:#ff2d7a;
+
+color:white;
+
+}
+
+#no{
+
+background:#888;
+
+color:white;
+
+position:relative;
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+#message{
+
+margin-top:20px;
+
+font-size:18px;
+
+line-height:1.8;
+
+white-space:pre-wrap;
+
+}
+
+.heart{
+
+position:fixed;
+
+bottom:-20px;
+
+font-size:22px;
+
+animation:float 7s linear forwards;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎁 Hey Ali ❤️</h1>
+
+<p>
+Do you want to open your Birthday Surprise?
+</p>
+
+<button id="yes">
+YES 💖
+</button>
+
+<button id="no">
+NO 🙈
+</button>
+
+<div id="message" class="hidden"></div>
+
+</div>
+
+<script>
+// =======================
+// Running NO Button 😂
+// =======================
+
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+
+let x = Math.random() * (window.innerWidth - 120);
+
+let y = Math.random() * (window.innerHeight - 80);
+
+noBtn.style.position = "fixed";
+
+noBtn.style.left = x + "px";
+
+noBtn.style.top = y + "px";
+
+});
+
+// =======================
+// Floating Hearts ❤️
+// =======================
+
+function heart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💖";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},7000);
+
+}
+
+setInterval(heart,300);
+
+// =======================
+// YES Button 🎉
+// =======================
+
+const yes=document.getElementById("yes");
+
+const message=document.getElementById("message");
+
+yes.onclick=function(){
+
+message.classList.remove("hidden");
+
+typeLetter();
+
+confetti();
+
+};
+
+// =======================
+// Simple Confetti ✨
+// =======================
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+
+c.innerHTML="🎊";
+
+c.style.position="fixed";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.top="-20px";
+
+c.style.fontSize="20px";
+
+c.style.transition="4s linear";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.style.top="110vh";
+
+},50);
+
+setTimeout(()=>{
+
+c.remove();
+
+},4000);
+
+}
+
+}
+
+// =======================
+// Birthday Letter 💌
+// =======================
+
+const text=`
+
+🎉 HAPPY BIRTHDAY ALI ❤️
+
+💖 Do you know how special you are?
+
+😊 Do you know how much you make me smile?
+
+✨ Today is all about YOU.
+
+May Allah bless you with
+
+❤️ Happiness
+🌹 Love
+🎉 Success
+💪 Good Health
+
+Keep smiling forever.
+
+Happy Birthday once again! 🎂
+
+From someone who cares about you very much. 💕
+
+`;
+
+let i=0;
+
+function typeLetter(){
+
+if(i<text.length){
+
+message.innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeLetter,35);
+
+}
+
+}// =======================
+// 🎈 Balloons
+// =======================
+
+function balloon(){
+
+let b=document.createElement("div");
+
+b.innerHTML="🎈";
+
+b.style.position="fixed";
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.bottom="-50px";
+
+b.style.fontSize=(30+Math.random()*20)+"px";
+
+b.style.transition="8s linear";
+
+document.body.appendChild(b);
+
+setTimeout(()=>{
+
+b.style.bottom="110vh";
+
+},50);
+
+setTimeout(()=>{
+
+b.remove();
+
+},8000);
+
+}
+
+setInterval(balloon,1000);
+
+// =======================
+// 🎂 Birthday Cake
+// =======================
+
+setTimeout(()=>{
+
+let cake=document.createElement("div");
+
+cake.innerHTML="🎂";
+
+cake.style.position="fixed";
+
+cake.style.bottom="20px";
+
+cake.style.left="50%";
+
+cake.style.transform="translateX(-50%)";
+
+cake.style.fontSize="90px";
+
+document.body.appendChild(cake);
+
+},8000);
+
+// =======================
+// ❤️ Ending Message
+// =======================
+
+setTimeout(()=>{
+
+let end=document.createElement("div");
+
+end.innerHTML="❤️ Happy Birthday Ali ❤️<br>May all your dreams come true! 🎉";
+
+end.style.position="fixed";
+
+end.style.top="50%";
+
+end.style.left="50%";
+
+end.style.transform="translate(-50%,-50%)";
+
+end.style.background="white";
+
+end.style.padding="25px";
+
+end.style.borderRadius="20px";
+
+end.style.boxShadow="0 0 25px rgba(255,0,128,.4)";
+
+end.style.fontSize="24px";
+
+end.style.textAlign="center";
+
+document.body.appendChild(end);
+
+},12000);
+
+</script>
+
+</body>
+
+</html>
+
+
+
